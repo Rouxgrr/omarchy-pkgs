@@ -332,6 +332,8 @@ Historical evidence from the earlier integrated Mica branch: native-built kernel
 
 `0163` and `0164` make the audio DSP's 8 MiB memory pool `no-map` in `kodiak.dtsi` and `glymur.dtsi`, which the Galaxy Book2 Go and every Snapdragon X2 tree build on. Since 7.3.4 fastrpc hands the whole pool to the DSP when it starts, while Linux may still lend out the pages of a `reusable` pool and then has no access to them. That froze the HP OmniBook 3 16-ct0 within minutes before `0113`. Both are in 7.3.10 (mainline 0848803d3508 and bcd702e52ae0) and go with the move to it.
 
+`mahua-lenovo-thinkpad-t14s-gen7-lcd.json` adds the `22A7` machine-type HWIDs alongside `22A8`: the manufacturer + SKU CHID (`LENOVO_MT_22A7_BU_Think_FM_ThinkPad T14s Gen 7`), the `22A7000VUS` product/baseboard CHIDs (`#3`–`#10`), and the `LEN41c6` (`N140JCA-ELP` 1920x1200 IPS LCD) EDID panel CHIDs (`#15`–`#17`). Manufacturer + Family (`#11`, `LENOVO&ThinkPad T14s Gen 7`) stays out so OLED and non-Snapdragon T14s Gen 7 variants do not match it.
+
 ### Monitor sound
 
 Many Snapdragon X trees link only the speakers, headset and microphones to the sound card, so a monitor shows a picture but plays no sound. The build adds the missing links (`_monitor_sound_links` in the PKGBUILD): when a card links no monitor port, it links every DisplayPort controller the tree enables, and prints the board and its ports. A board with links of its own is left alone, and a new board needs nothing.
